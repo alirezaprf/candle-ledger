@@ -1,0 +1,117 @@
+{
+	"simulation": true,
+	"is_long": true,
+	"Money_Manager": {
+			"levels_limit": [0.25, 0.5, 0.1, 0.15],
+			"initial_balance": 9000,
+			"initial_dollar_rate": 0.001,
+			"aux_fill_rate": 0.7,
+			"profit_wallet_extra": 1.4,
+			"cal_initial_withMean_Th1": 0.5,
+			"cal_initial_withMean_Th2": 0.5,
+			"release_type": "new"
+	},
+	"Mag_Manager": {
+			"quelimit": 300
+	},
+	"symbol": "MATICUSDT",
+	"position_config_name": "V3_2",
+	"Position": {
+			"V3_2": {
+					"symbol": "MATICUSDT",
+					"L": [0.062, 100] ,
+					"F": [0.026, 0.072] ,
+					"T": [60,230] ,
+					"G": [0.02, 0.005],
+					"M": [5],
+					"Mag_TP": 0.016,
+					"Mag_SL": 0.1163,
+					"Mag_SL2": 0.1721,
+					"MagTimeEnable": 2425,
+					"MAG_Multiplier": 94,
+					"MagTimeLimit": 14400,
+					"g0_percentile": 40,
+					"g1_percentile": 40,
+					"Use_tp_live_lvl0": true,
+					"Use_tp_live_lvl1": true,
+					"mag_tl_var": false,
+					"mag_tp_var": false,
+					"mag_te": true
+			},
+			"STT": {
+					"symbol": "MATICUSDT",
+					"L": [0.015, 100] ,
+					"F": [0.01, 0.012] ,
+					"T": [10,230] ,
+					"G": [0.02, 0.005],
+					"M": [5],
+					"Mag_TP": 0.0025,
+					"Mag_SL": 0.02,
+					"Mag_SL2": 0.03,
+					"MagTimeEnable": 30,
+					"MAG_Multiplier": 94,
+					"MagTimeLimit": 60,
+					"g0_percentile": 70,
+					"g1_percentile": 75,
+					"Use_tp_live_lvl0": true,
+					"Use_tp_live_lvl1": true,
+					"mag_tl_var": false,
+					"mag_tp_var": false,
+					"mag_te": false
+			},
+			"random": {
+					"symbol": "MATICUSDT",
+					"L": [0.0008, 100],
+					"F": [0.0005, 0.0005],
+					"T": [8, 230],
+					"G": [0, 0.005],
+					"M": [2],
+					"Mag_TP": 0.001,
+					"Mag_SL": 0.05,
+					"Mag_SL2": 0.06,
+					"MagTimeEnable": 10,
+					"MAG_Multiplier": 4,
+					"MagTimeLimit": 100,
+					"g0_percentile": 85,
+					"g1_percentile": 85,
+					"Use_tp_live_lvl0": true,
+					"Use_tp_live_lvl1": true,
+					"mag_tl_var": false,
+					"mag_tp_var": false,
+					"mag_te": true
+			}
+	},
+	"DB": {
+			"connection_str": "",
+			"db": "candle_ledger",
+			"position_collection": "positions_random",
+			"counters_collection": "counters",
+			"money_manager_collection": "money_manager_random",
+			"mag_manager_collection": "mag_manager_random"
+	},
+	"Candler": {
+			"symbol": "MATICUSDT",
+			"back_window": 14600
+	},
+	"SignalModels": {
+			"tr1": 80,
+			"tr2": 400,
+			"tr3": 2000,
+			"mean_c": 1.01,
+			"slope_c": 1.2,
+			"bw0": 720,
+			"bw1": 4320,
+			"sr": 0.99,
+			"time_before": 180,
+			"limit_ratio": 0.67
+	},
+	"run": {
+			"dist_time": 15,
+			"balance_time": 180,
+			"compound_time": 720,
+			"pw_rate": 0,
+			"aux_rate": 0.6,
+			"compound_rate": 0.5,
+			"total_rate": 0.3
+	}
+}
