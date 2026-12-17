@@ -18,6 +18,8 @@ class posTest:
         self.config_filename = config_filename
         self.Configs: dict = json.load(open(config_filename, 'r'))
         self.simulation = self.Configs["simulation"]
+        if self.simulation is not False:
+            raise ValueError("This monitor expects a live configuration")
 
         db.mongo.init_db(db.mongo.MongoDb(simulation=self.simulation, **self.Configs["DB"]))
 
@@ -82,7 +84,9 @@ class posTest:
             raise MANUAL_EXIT_EXCEPTION
 
 def main(args):
+    if not args.live or args.simulation:
+        raise SystemExit("This monitor requires a live configuration and explicit --live")
     posTest(args.config_filename, int(args.interval))
 
 if __name__ == "__main__":
-    main(argsparse.args)
+    main(argsparse.parser.parse_args())

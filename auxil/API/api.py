@@ -6,14 +6,17 @@ from flask import Flask, request, Response, jsonify
 from functools import wraps
 import base64
 from auxil.MoneyManagers.CMManager import CMManager as moneymanagerCp
-import traceback
 from auxil.logist import LOG
 import bcrypt
 import db
 import logging
 
 
+from os import getenv
+
 USERS = {}
+if getenv("LEDGER_API_USER") and getenv("LEDGER_API_PASSWORD_HASH"):
+    USERS[getenv("LEDGER_API_USER")] = getenv("LEDGER_API_PASSWORD_HASH")
 
 
 def check_password(plain_password, hashed_password):
@@ -114,17 +117,20 @@ class FlaskAPIServer:
                        )
 
                 return jsonify(result)
-            except Exception as e:
-                return traceback.format_exc()
+            except Exception:
+                return jsonify(error="Invalid money manager configuration"), 400
 
         @self.app.route('/config', methods=['PUT'])
         @authenticate
         def main_config():
             data = request.json
+            if not isinstance(data, dict) or set(data).intersection({"DB", "simulation"}):
+                return jsonify(error="Database and execution mode are fixed at startup"), 400
             try:
                 self.main_config_dict.update(data)
 
-                log_dict = {"input": data, "changed": self.main_config_dict, "username": request.authorization.username}
+                public_config = {k: v for k, v in self.main_config_dict.items() if k != "DB"}
+                log_dict = {"input": data, "changed": public_config, "username": request.authorization.username}
 
                 self.rewrite_configs()
 
@@ -133,16 +139,16 @@ class FlaskAPIServer:
                        tg.TFmt.json(json.dumps(data)), tg.Topics.API
                        )
 
-                return jsonify(self.main_config_dict)
+                return jsonify(public_config)
 
-            except Exception as e:
-                return traceback.format_exc()
+            except Exception:
+                return jsonify(error="Invalid configuration"), 400
 
     def _check_auth(self, username, password):
         """
         This function is called to check if a username/password combination is valid.
         """
-        if USERS.get(username) is not None:
+        if username and password and USERS.get(username) is not None:
             return check_password(password, USERS[username])
         else:
             return False

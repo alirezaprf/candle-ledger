@@ -49,6 +49,12 @@ class Runner:
         self.Configs: dict = json.load(open(config_filename, 'r'))
 
         self.simulation = self.Configs["simulation"]
+        if self.simulation is not True:
+            if self.simulation is not False or not getattr(cli_args, "live", False) or cli_args.simulation:
+                raise ValueError("A live configuration requires explicit --live and cannot use --simulation")
+            from auxil.enver import API_KEY, API_SECRET, TGBOT_TOKEN, TGCHANNEL
+            if not all((API_KEY, API_SECRET, TGBOT_TOKEN, TGCHANNEL, self.Configs["DB"]["connection_str"])):
+                raise ValueError("Live services are not configured")
         self.Configs.setdefault("signal_allowed", True)
         self.is_long = self.Configs['is_long']
 
@@ -76,7 +82,7 @@ class Runner:
     
     def dev_mode_init(self):
         self.main_prints = False
-        self.random_signal = self.cli_args.rs
+        self.random_signal = bool(self.cli_args and self.cli_args.rs)
         self.live_check_flag = True
     # ---------------------------------------------------------------------------- #
     #                                    PRE RUN                                   #
@@ -336,7 +342,7 @@ class Runner:
         if self.Configs["signal_allowed"] and self.signal_limit:
             detected_signal_type = self.signal_detector.detect(self.candles, self.moneymanager_obj)
             
-            if self.random_signal:
+            if self.simulation and self.random_signal:
                 detected_signal_type = SignalType.V3_2
 
             if detected_signal_type == SignalType.NOSIGNAL:
@@ -412,4 +418,4 @@ def main(args, profiler: bool = False):
 
 
 if __name__ == "__main__":
-    main(argsparse.args)
+    main(argsparse.parser.parse_args())

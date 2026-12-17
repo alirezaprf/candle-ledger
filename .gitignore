@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env*
+creds.py
+*.log
+*.prof
+*.zip
+*.csv
+*.pkl
+*.pickle
+.ipynb_checkpoints/
+failed_write_query.txt
+Data/
+Configs/*.local.json
+.vscode/
+.DS_Store
