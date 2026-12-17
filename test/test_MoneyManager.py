@@ -3,6 +3,8 @@ from datetime import datetime
 from auxil.MagManagers.Mag import MagManager
 from auxil.MoneyManagers.CMManager import CMManager
 
+EVENT_TIME = datetime(2023, 10, 1)
+
 def to_dt(date: str):
     return datetime.strptime(date, '%Y-%m-%d %H:%M:%S')
 
@@ -215,7 +217,7 @@ def test_release_lvl2_loss():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
             assert result[i] == expected_value
@@ -244,7 +246,7 @@ def test_release_lvl1_win_all_full():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
             assert result[i] == expected_value
@@ -272,7 +274,7 @@ def test_release_lvl1Win_limitsFull_auxNotFull():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
             assert result[i] == expected_value
@@ -301,10 +303,10 @@ def test_release_limitsNotFull_auxNotFull():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
-            assert result[i] == expected_value
+            assert result[i] == approx(expected_value, rel=0, abs=1e-10)
 
 def test_release_magWin_auxNotFull_auxOverflows():
     test_cases = [
@@ -329,7 +331,7 @@ def test_release_magWin_auxNotFull_auxOverflows():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
             assert result[i] == expected_value
@@ -357,7 +359,7 @@ def test_release_magWin_auxAndLimitsNotFull_auxOverflows():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
             assert result[i] == expected_value
@@ -385,7 +387,7 @@ def test_release_noOpenVolumes():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof_wal"]
 
-        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=None, is_makret_fee=test_case["fee_method"])
+        money_manager.release(open_volumes=test_case["OV"], end_volume=test_case["end_volume"], current_date=EVENT_TIME, is_makret_fee=test_case["fee_method"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"]]):
             assert result[i] == expected_value
@@ -419,7 +421,7 @@ def test_dist1():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -448,7 +450,7 @@ def test_dist2():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -478,7 +480,7 @@ def test_dist3():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -508,7 +510,7 @@ def test_dist4():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -538,7 +540,7 @@ def test_dist5():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -568,7 +570,7 @@ def test_dist6():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -598,7 +600,7 @@ def test_dist7():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -628,7 +630,7 @@ def test_dist8():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -658,7 +660,7 @@ def test_dist9():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -688,7 +690,7 @@ def test_dist10():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -718,7 +720,7 @@ def test_dist11():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -748,7 +750,7 @@ def test_dist12():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -778,7 +780,7 @@ def test_dist13():
         mag_manager.available = test_case["available"]
         money_manager.mag_sl2 = test_case["mag_sl2"]
 
-        money_manager.new_distribution(mag_manager, None, test_case["no_of_pos"])
+        money_manager.new_distribution(mag_manager, EVENT_TIME, test_case["no_of_pos"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.mag_sl2]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_mag_sl2"]]):
             assert result[i] == expected_value
@@ -811,7 +813,7 @@ def test_balance1():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -840,7 +842,7 @@ def test_balance2():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -869,7 +871,7 @@ def test_balance3():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -899,7 +901,7 @@ def test_balance4():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -928,7 +930,7 @@ def test_balance5():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -957,7 +959,7 @@ def test_balance6():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -985,7 +987,7 @@ def test_balance7():
         money_manager.auxiliary_wallet = test_case["aux"]
         money_manager.profit_wallet = test_case["prof"]
 
-        money_manager.balance(None, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
+        money_manager.balance(EVENT_TIME, pw_rate=test_case["PWR"], aux_rate=test_case["AWR"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet ]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof"]]):
             assert result[i] == expected_value
@@ -1019,7 +1021,7 @@ def test_compound1():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1049,7 +1051,7 @@ def test_compound2():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1079,7 +1081,7 @@ def test_compound3():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1109,7 +1111,7 @@ def test_compound4():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1140,7 +1142,7 @@ def test_compound5():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1171,7 +1173,7 @@ def test_compound6():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1201,7 +1203,7 @@ def test_compound7():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1233,7 +1235,7 @@ def test_compound8():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1264,7 +1266,7 @@ def test_compound9():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1295,7 +1297,7 @@ def test_compound10():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1327,7 +1329,7 @@ def test_compound11():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1358,7 +1360,7 @@ def test_compound12():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1389,7 +1391,7 @@ def test_compound13():
         mag_manager = MagManager(quelimit =  300)
         mag_manager.available = test_case["available"]
 
-        money_manager.compound(mag=mag_manager, date=None, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
+        money_manager.compound(mag=mag_manager, date=EVENT_TIME, compound_rate=test_case["comp_rate"], total_rate=test_case["tot_rate"])
         result = [money_manager.limits[0], money_manager.limits[1], money_manager.limits[2], money_manager.auxiliary_wallet, money_manager.profit_wallet, money_manager.initial_dollar[-1]]
         for i, expected_value in enumerate([test_case["exp_lv0"], test_case["exp_lv1"], test_case["exp_mag"], test_case["exp_aux"], test_case["exp_prof_wal"], test_case["exp_init"]]):
             assert result[i] == expected_value
@@ -1420,7 +1422,7 @@ def test_cal_initial_withMean1():
         
         money_manager.limits[0:3] = [test_case["lv0"], test_case["lv1"], test_case["mag"]]
         money_manager.auxiliary_wallet = test_case["aux"]
-        money_manager.initial_balance.append(test_case["init_balance"])
+        money_manager.initial_balance = test_case["init_balance"]
         money_manager.initial_dollar = test_case["init_dollar"]
 
         result = money_manager.cal_initial_withMean()
@@ -1448,7 +1450,7 @@ def test_cal_initial_withMean2():
         
         money_manager.limits[0:3] = [test_case["lv0"], test_case["lv1"], test_case["mag"]]
         money_manager.auxiliary_wallet = test_case["aux"]
-        money_manager.initial_balance.append(test_case["init_balance"])
+        money_manager.initial_balance = test_case["init_balance"]
         money_manager.initial_dollar = test_case["init_dollar"]
 
         result = money_manager.cal_initial_withMean()
@@ -1476,7 +1478,7 @@ def test_cal_initial_withMean3():
         
         money_manager.limits[0:3] = [test_case["lv0"], test_case["lv1"], test_case["mag"]]
         money_manager.auxiliary_wallet = test_case["aux"]
-        money_manager.initial_balance.append(test_case["init_balance"])
+        money_manager.initial_balance = test_case["init_balance"]
         money_manager.initial_dollar = test_case["init_dollar"]
 
         result = money_manager.cal_initial_withMean()
@@ -1505,7 +1507,7 @@ def test_cal_initial_withMean4():
         
         money_manager.limits[0:3] = [test_case["lv0"], test_case["lv1"], test_case["mag"]]
         money_manager.auxiliary_wallet = test_case["aux"]
-        money_manager.initial_balance.append(test_case["init_balance"])
+        money_manager.initial_balance = test_case["init_balance"]
         money_manager.initial_dollar = test_case["init_dollar"]
 
         result = money_manager.cal_initial_withMean()

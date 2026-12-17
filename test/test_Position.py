@@ -1,3 +1,13 @@
+from pathlib import Path
+
+import pytest
+
+
+for dataset in ('Data/FMatic_2022_09_13__2023_10_19.csv',):
+    if not Path(dataset).is_file():
+        pytest.skip(f"Original dataset absent: {dataset}", allow_module_level=True)
+
+
 from pytest import approx
 import pandas as pd
 from datetime import datetime
@@ -278,7 +288,7 @@ def test_get_prof():
         # is long
         {"L0": 0.0983, "F0": 0.0721, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.015, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "open_dates": [to_dt('2022-10-22 07:30:00')], "price": 0.8206, "volumes": [10, 50], "coin_volumes": [14, 80],
-         "exp_profit": approx(77.1364 - 60, rel=1e-14)},
+         "exp_profit": approx(77.1364 - 60 - 13 * 0.8206 * 0.0005, rel=1e-14)},
     ]
 
     for tc in test_cases:
@@ -302,6 +312,7 @@ def test_get_prof():
 
         p.volumes = tc["volumes"]
         p.coin_volumes = tc["coin_volumes"]
+        assert p.al_fee == approx(13 * 0.8206 * 0.0005)
         result = p.get_prof(tc["price"], False)
         assert result == tc["exp_profit"]
 
@@ -670,7 +681,7 @@ def test_proc5():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')],
          "current_date": to_dt('2022-10-23 11:59:00'), "current_price": 0.74, "close_event": '-', "limits": [0.35, 0.50, 0, 0.15],
-         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 48.55],
+         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [round(13 * 0.8206, 10), 48.55],
          "coin_volumes": [13, 66], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00')],
          "exp_status": [OpenStatus.InitialOpen, OpenStatus.F], "exp_open_trades": 2, "exp_tp_price": round((1 + 0.01 + 0.001)*0.8206, 4), "exp_K": 1},
     ]
@@ -735,7 +746,7 @@ def test_proc7():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')],
          "current_date": to_dt('2022-10-24 06:00:00'), "current_price": 0.69, "close_event": '-', "limits": [0.25, 0.50, 0.1, 0.15],
-         "exp_open_prices": [0.8206, 0.79, 0.79*(1 - 0.101)], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 48.55, round(94*(10//0.8206 + 1)*0.71021*1.0005, 8)],
+         "exp_open_prices": [0.8206, 0.79, 0.79*(1 - 0.101)], "exp_volumes": [round(13 * 0.8206, 10), 48.55, round(94*(10//0.8206 + 1)*0.71021, 8)],
          "coin_volumes": [13, 66, -1], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00'), to_dt('2022-10-24 06:00:00')],
          "exp_status": [OpenStatus.InitialOpen, "F", OpenStatus.MagOpen], "exp_open_trades": 3, "exp_tp_price": round((1 + 0.015)*0.715861817829745,4), "exp_K": 2, "in_mag": True},
     ]
@@ -794,15 +805,16 @@ def test_proc7():
             assert p.mag_manager.at_que == 300
 
 
+# The fee-adjusted target is 0.70731856. Long orders round up to the next tick.
 def test_proc8():
     test_cases = [
         # k = 1 , hits F1, enters mag, open_price == current price (because of jump)
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')],
          "current_date": to_dt('2022-10-22 07:31:00'), "current_price": 0.69, "close_event": '-', "limits": [0.25, 0.50, 0.1, 0.15],
-         "exp_open_prices": [0.8206, 0.79, 0.69], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 48.55, approx(94*(10//0.8206 + 1)*0.69*1.0005, rel=1e-6)],
+         "exp_open_prices": [0.8206, 0.79, 0.69], "exp_volumes": [round(13 * 0.8206, 10), 48.55, approx(94*(10//0.8206 + 1)*0.69, rel=1e-6)],
          "coin_volumes": [13, 66, -1], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00'), to_dt('2022-10-22 07:31:00')],
-         "exp_status": [OpenStatus.InitialOpen, "F", OpenStatus.MagOpen], "exp_open_trades": 3, "exp_tp_price": round((1 + 0.015)*0.6968657253761391,4), "exp_K": 2, "in_mag": True},
+         "exp_status": [OpenStatus.InitialOpen, "F", OpenStatus.MagOpen], "exp_open_trades": 3, "exp_tp_price": 0.7074, "exp_K": 2, "in_mag": True},
     ]
 
     for tc in test_cases:
@@ -865,9 +877,9 @@ def test_proc9():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')], "was_in_que": 1,
          "current_date": to_dt('2022-10-24 06:00:00'), "current_price": 0.69, "close_event": '-', "limits": [0.25, 0.50, 0.1, 0.15],
-         "exp_open_prices": [0.8206, 0.79, 0.69], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 48.55, approx(94*(10//0.8206 + 1)*0.69*1.0005, rel=1e-6)],
+         "exp_open_prices": [0.8206, 0.79, 0.69], "exp_volumes": [round(13 * 0.8206, 10), 48.55, approx(94*(10//0.8206 + 1)*0.69, rel=1e-6)],
          "coin_volumes": [13, 66, -1], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00'), to_dt('2022-10-24 06:00:00')],
-         "exp_status": [OpenStatus.InitialOpen, "F", OpenStatus.MagOpen], "exp_open_trades": 3, "exp_tp_price": round((1 + 0.015)*0.6968657253761391,4), "exp_K": 2, "in_mag": True},
+         "exp_status": [OpenStatus.InitialOpen, "F", OpenStatus.MagOpen], "exp_open_trades": 3, "exp_tp_price": 0.7074, "exp_K": 2, "in_mag": True},
     ]
 
     for tc in test_cases:
@@ -930,7 +942,7 @@ def test_proc10():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')],
          "current_date": to_dt('2022-10-24 06:00:00'), "current_price": 0.69, "close_event": '-', "limits": [0.34, 0.50, 0.01, 0.15],
-         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 54.531804],
+         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [round(13 * 0.8206, 10), 54.531804],
          "coin_volumes": [13, 66], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00')],
          "exp_status": [OpenStatus.InitialOpen, OpenStatus.F], "exp_open_trades": 2, "exp_tp_price": round((1.001 + 0.025)*0.79, 4), "exp_K": 1, "in_mag": False},
     ]
@@ -995,7 +1007,7 @@ def test_proc11():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')],
          "current_date": to_dt('2022-10-24 06:00:00'), "current_price": 0.69, "close_event": '-', "limits": [0.25, 0.50, 0.1, 0.15],
-         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 54.531804], "last_mag_close_date": True,
+         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [round(13 * 0.8206, 10), 54.531804], "last_mag_close_date": True,
          "coin_volumes": [13, 66], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00')],
          "exp_status": [OpenStatus.InitialOpen, OpenStatus.F], "exp_open_trades": 2, "exp_tp_price": round((1.001 + 0.025)*0.79, 4), "exp_K": 1, "in_mag": False},
     ]
@@ -1060,7 +1072,7 @@ def test_proc12():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')], "not_available": True,
          "current_date": to_dt('2022-10-24 06:00:00'), "current_price": 0.69, "close_event": '-', "limits": [0.25, 0.50, 0.1, 0.15],
-         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 54.531804], "last_mag_close_date": True,
+         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [round(13 * 0.8206, 10), 54.531804], "last_mag_close_date": True,
          "coin_volumes": [13, 66], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00')],
          "exp_status": [OpenStatus.InitialOpen, OpenStatus.F], "exp_open_trades": 2, "exp_tp_price": round((1.001 + 0.025)*0.79, 4), "exp_K": 1, "in_mag": False},
     ]
@@ -1125,7 +1137,7 @@ def test_proc13():
         {"L0": 0.09883, "F0": 0.03, "F1": 0.101, "T0": 155, "G0": 0.01, "G1": 0.025, "mag_tp": 0.015, "mag_sl1": 0.0848,
          "mag_sl2": 0.299, "mag_te": 2500, "mag_tl": 11000, "_K": 1, "open_dates": [to_dt('2022-10-22 07:30:00')], "not_available": True,
          "current_date": to_dt('2022-10-24 06:00:00'), "current_price": 0.69, "close_event": CloseStatus.MAG_QUE_FULL, "limits": [0.25, 0.50, 0.1, 0.15],
-         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [((10//0.8206 + 1)*0.8206)*1.0005, 54.531804], "last_mag_close_date": True,
+         "exp_open_prices": [0.8206, 0.79], "exp_volumes": [round(13 * 0.8206, 10), 54.531804], "last_mag_close_date": True,
          "coin_volumes": [13, 66], "exp_open_dates": [to_dt('2022-10-22 07:30:00'), to_dt('2022-10-22 11:59:00')], "q_full": True,
          "exp_status": [OpenStatus.InitialOpen, OpenStatus.F, CloseStatus.MAG_QUE_FULL], "exp_open_trades": 2, "exp_tp_price": ((1.001 + 0.025)*0.79), "exp_K": 1, "in_mag": False},
 

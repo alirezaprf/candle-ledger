@@ -1,3 +1,13 @@
+from pathlib import Path
+
+import pytest
+
+
+for dataset in ('Data/FMatic_2020_10_22__2022_09_13.csv', 'Data/TP_Matic40.csv', 'Data/TP_Matic50.csv', 'Data/TP_Matic60.csv'):
+    if not Path(dataset).is_file():
+        pytest.skip(f"Original dataset absent: {dataset}", allow_module_level=True)
+
+
 from auxil.TpLive.tplive_len10 import tplive_len10 as tplive
 from pytest import approx
 import pandas as pd

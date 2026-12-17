@@ -704,7 +704,7 @@ class PositionBasic():
         return info
 
     def get_prof(self, price: float, close_market: bool):
-        # This func get profit without considering fees
+        # Opening fees are tracked separately from the volume. Closing fees are booked on release.
         total_open = sum(self.volumes)
         total_close = sum(self.coin_volumes) * price
 
@@ -750,5 +750,3 @@ class PositionBasic():
 
         if self.check_tp_hit():
             self.close(self.tp_price, close_date=self.current_date , close_event=CloseStatus.TP)
-
-        

@@ -24,5 +24,5 @@ def test_save():
                             "cal_initial_withMean_Th2": 0.5,
                             "release_type": "new"})
     money_manager.allocate(None, current_date=test_case["aloc_time"], dollar_volume=test_case["DV"], level=test_case["lvl"])
-    money_manager.balance(d=test_case["balance_time"])
+    money_manager.balance(current_date=test_case["balance_time"])
     money_manager.release(open_volumes=[test_case["DV"]], end_volume=test_case["DV"]+2, current_date=test_case["release_time"])

@@ -1,3 +1,13 @@
+from pathlib import Path
+
+import pytest
+
+
+for dataset in ('Data/FMatic_2020_10_22__2022_09_13.csv',):
+    if not Path(dataset).is_file():
+        pytest.skip(f"Original dataset absent: {dataset}", allow_module_level=True)
+
+
 from auxil.MoneyManagers.CMManager import CMManager
 from Signal.SignalModels import Signal
 from pytest import approx
