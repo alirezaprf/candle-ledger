@@ -48,6 +48,10 @@ The original development history spans 27 July 2023 to 4 June 2024. The table co
 
 The original Git author names include alirezaprf, Alireza Prf, s.a.hashemi, Fatemeh, Benji, Ali, ali_hashemi3877, Fatemeh Rafiee, samet and seyed ali hashemi. Some contributors used more than one name.
 
+## Contribution counts
+
+The README counts non-merge commits on the original development branch through 4 June 2024. The two author names alirezaprf and Alireza Prf account for 242 of 376 commits. File-level counts use the same filter for each path. A commit can touch several files. The counts describe authorship of changes, not exclusive ownership of the modules.
+
 ## Publication changes
 
 - Removed embedded credentials and account event examples, cleared notebook outputs and replaced machine-specific paths.
