@@ -1,6 +1,5 @@
 import time
 # from auxil.logist import LOG
-from dotenv import dotenv_values
 from threading import Event, Thread
 import sys
 from dataclasses import dataclass
@@ -12,7 +11,6 @@ from auxil.enver import TGBOT_TOKEN , TGCHANNEL
 # ---------------------------------------------------------------------------- #
 
 
-# SECRETS = dotenv_values(".env.secrets")
 SECRETS = {"TGBOT_TOKEN": TGBOT_TOKEN}
 MESSAGE_RETRY = 3
 
