@@ -1,13 +1,26 @@
 # Source snapshots
 
-The development branch contains work from July 2023 to June 2024. The table gives the last source change for each imported file. A name here identifies the author of that change. Many files have multiple contributors.
+## Contributors
 
-| Source date | Git author | Files |
+The original development branch had **376 non-merge commits** from 27 July 2023 through 4 June 2024. The two confirmed alias pairs are grouped below and throughout the file history.
+
+| Contributor | Other Git name | Non-merge commits |
+| --- | --- | ---: |
+| alirezaprf | Alireza Prf | 242 |
+| s.a.hashemi | ali_hashemi3877 | 62 |
+
+Other credited Git names are Fatemeh, Benji, Ali, Fatemeh Rafiee, samet and seyed ali hashemi. They account for the remaining 72 commits.
+
+## File history
+
+Each row identifies who made the last change to the listed files before the snapshot. Many files have multiple contributors.
+
+| Source date | Contributor | Files |
 |---|---|---|
-| 2023-10-12 | Alireza Prf | `version.py` |
+| 2023-10-12 | alirezaprf | `version.py` |
 | 2023-10-15 | Benji | `Strategy/read_me.txt` |
 | 2023-11-01 | s.a.hashemi | `auxil/TpLive/tplive_len10.py` |
-| 2023-12-14 | Alireza Prf | `test/test_tplive.py` |
+| 2023-12-14 | alirezaprf | `test/test_tplive.py` |
 | 2024-01-28 | alirezaprf | `Signal/SignalModels.py`, `auxil/Binance/OrderName.py` |
 | 2024-02-09 | alirezaprf | `notebooks/base_code_final.ipynb`, `notebooks/ph1.ipynb`, `notebooks/ph2.ipynb`, `notebooks/sim_main.ipynb` |
 | 2024-02-16 | alirezaprf | `Strategy/PositionStatus.py` |
@@ -32,25 +45,23 @@ The development branch contains work from July 2023 to June 2024. The table give
 | 2024-04-25 | s.a.hashemi | `auxil/utils.py` |
 | 2024-04-27 | s.a.hashemi | `Configs/Config100_ProcTest.json` |
 | 2024-04-29 | alirezaprf | `auxil/Reloader.py` |
-| 2024-05-01 | Alireza Prf | `Strategy/CPosition.py` |
-| 2024-05-01 | Alireza Prf | `auxil/Binance/Bot.py`, `auxil/Binance/Event.py`, `auxil/logist.py` |
+| 2024-05-01 | alirezaprf | `Strategy/CPosition.py` |
+| 2024-05-01 | alirezaprf | `auxil/Binance/Bot.py`, `auxil/Binance/Event.py`, `auxil/logist.py` |
 | 2024-05-06 | s.a.hashemi | `auxil/PosManager.py`, `main.py` |
 | 2024-05-06 | s.a.hashemi | `Configs/Config_ProcOFFLiveTest.json` |
 | 2024-05-21 | s.a.hashemi | `Configs/Config_9000.json` |
 | 2024-05-21 | s.a.hashemi | `auxil/tg/tg.py` |
 | 2024-06-03 | s.a.hashemi | `auxil/live_check.py` |
 | 2024-06-03 | s.a.hashemi | `live_test.py` |
-| 2024-06-04 | ali_hashemi3877 | `argsparse.py` |
+| 2024-06-04 | s.a.hashemi | `argsparse.py` |
 
 ## How the dates were recovered
 
 The original development history spans 27 July 2023 to 4 June 2024. The table covers the files present at the chosen branch tip. Each import uses the author date of the source change that supplied that file. The Git committer date records the later import. These commits reconstruct the final snapshot. Earlier intermediate versions remain private because the original history included sensitive settings.
 
-The original Git author names include alirezaprf, Alireza Prf, s.a.hashemi, Fatemeh, Benji, Ali, ali_hashemi3877, Fatemeh Rafiee, samet and seyed ali hashemi. Some contributors used more than one name.
+## How contributions were counted
 
-## Contribution counts
-
-The README counts non-merge commits on the original development branch through 4 June 2024. The two author names alirezaprf and Alireza Prf account for 242 of 376 commits. File-level counts use the same filter for each path. A commit can touch several files. The counts describe authorship of changes, not exclusive ownership of the modules.
+The README uses the original development history, excluding merges and later publication work. File-level counts use the same filter for each path. One commit can touch several files. The public import groups files by their last source change, so the public commit count differs from the original history.
 
 ## Publication changes
 

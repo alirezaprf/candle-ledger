@@ -10,7 +10,7 @@ What happens if a take-profit order fills while the trading process is down? How
 
 ### My contribution
 
-I worked on the position lifecycle, capital allocation, transaction accounting and recovery. I authored **242 of the 376 non-merge commits** on the original development branch. That includes 23 of 26 commits to the [position engine](Strategy/CPosition.py), 20 of 24 to the [money manager](auxil/MoneyManagers/CMManager.py) and all eight to the [reloader](auxil/Reloader.py). [Source history and team credits](SOURCES.md)
+I worked on the position lifecycle, capital allocation, transaction accounting and recovery. I authored **242 of the 376 non-merge commits** on the original development branch. That includes 23 of 26 commits to the [position engine](Strategy/CPosition.py), 20 of 24 to the [money manager](auxil/MoneyManagers/CMManager.py) and all eight to the [reloader](auxil/Reloader.py). [Source history and team credits](SOURCES.md#contributors)
 
 ## Run the engine
 
